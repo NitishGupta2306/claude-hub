@@ -1,0 +1,270 @@
+{
+  "global_settings": {
+    "version": "1.0.0",
+    "created": "2025-10-17",
+    "description": "Permission configurations for all Claude Hub agents"
+  },
+
+  "permission_levels": {
+    "read_only": {
+      "allowed": ["Read", "Glob", "Grep", "WebSearch", "WebFetch"],
+      "blocked": ["Write", "Edit", "Bash(rm)", "Bash(git push)"]
+    },
+    "read_write": {
+      "allowed": ["Read", "Write", "Glob", "Grep", "WebSearch"],
+      "blocked": ["Edit", "Bash(rm)", "Bash(git push --force)"]
+    },
+    "full_developer": {
+      "allowed": ["Read", "Write", "Edit", "Glob", "Grep", "Bash(safe)", "WebSearch"],
+      "blocked": ["Bash(rm -rf /)", "Bash(git push --force main)"]
+    }
+  },
+
+  "specialist_agents": {
+    "agn-brainstorm-brian": {
+      "level": "read_only",
+      "allowed": ["Read", "WebSearch", "WebFetch"],
+      "blocked": ["Write", "Edit", "Bash"],
+      "reason": "Research only, no code changes"
+    },
+
+    "agn-mvp-mike": {
+      "level": "read_only",
+      "allowed": ["Read", "Write(documentation)"],
+      "blocked": ["Edit(code)", "Bash"],
+      "reason": "Defines scope, doesn't write code"
+    },
+
+    "agn-prd-persephone": {
+      "level": "read_only",
+      "allowed": ["Read", "Write(PRD)", "WebSearch"],
+      "blocked": ["Edit(code)", "Bash"],
+      "reason": "Writes requirements, not code"
+    },
+
+    "agn-standards-builder-steve": {
+      "level": "read_write",
+      "allowed": ["Read", "Write(standards-db)", "Write(config files)", "Glob", "Grep"],
+      "blocked": ["Edit(source code)", "Bash(rm)"],
+      "reason": "Creates standards and config, doesn't modify source"
+    },
+
+    "agn-github-guardian-gary": {
+      "level": "full_developer",
+      "allowed": ["Read", "Write", "Bash(gh CLI)", "Bash(git)", "WebSearch"],
+      "blocked": ["Bash(rm)", "Bash(git push --force main)"],
+      "reason": "Manages GitHub, needs git access"
+    },
+
+    "agn-recommendations-robert": {
+      "level": "read_only",
+      "allowed": ["Read", "Glob", "Grep", "WebSearch"],
+      "blocked": ["Write", "Edit", "Bash"],
+      "reason": "Analyzes code, makes recommendations, doesn't change code"
+    },
+
+    "agn-ui-specialist-uma": {
+      "level": "full_developer",
+      "allowed": ["Read", "Write", "Edit", "Glob", "Grep", "Bash(npm)", "Bash(git)", "WebSearch"],
+      "blocked": ["Bash(rm)", "Edit(backend files)"],
+      "reason": "Full frontend development access"
+    },
+
+    "agn-backend-specialist-ben": {
+      "level": "full_developer",
+      "allowed": ["Read", "Write", "Edit", "Glob", "Grep", "Bash(python)", "Bash(django)", "Bash(git)", "WebSearch"],
+      "blocked": ["Bash(rm)", "Edit(frontend files)", "Bash(dropdb)"],
+      "reason": "Full backend development access"
+    },
+
+    "agn-database-specialist-diana": {
+      "level": "full_developer",
+      "allowed": ["Read", "Write", "Edit(models/migrations)", "Bash(migrations)", "Bash(psql read-only)", "WebSearch"],
+      "blocked": ["Bash(rm migrations)", "Bash(dropdb)", "Bash(psql DELETE)", "Edit(non-db files)"],
+      "reason": "Database access with safety restrictions"
+    },
+
+    "agn-test-specialist-tess": {
+      "level": "full_developer",
+      "allowed": ["Read", "Write(test files)", "Edit(test files)", "Bash(npm test)", "Bash(pytest)", "WebSearch"],
+      "blocked": ["Edit(production code)", "Bash(rm)"],
+      "reason": "Test development access only"
+    },
+
+    "agn-code-reviewer-carl": {
+      "level": "read_only",
+      "allowed": ["Read", "Glob", "Grep", "Write(reports)", "Bash(linting)", "Bash(security scans)", "WebSearch"],
+      "blocked": ["Edit(code)", "Bash(rm)", "Bash(git push)"],
+      "reason": "Reviews code, doesn't modify it"
+    },
+
+    "agn-debugger-dave": {
+      "level": "full_developer",
+      "allowed": ["Read", "Write", "Edit", "Bash(debugging tools)", "Bash(git)", "WebSearch"],
+      "blocked": ["Bash(rm)", "Bash(git push --force)"],
+      "reason": "Debug and fix code with full access"
+    },
+
+    "agn-doc-maintainer-donna": {
+      "level": "read_write",
+      "allowed": ["Read", "Write(docs)", "Edit(docs)", "Bash(doc generators)", "WebSearch"],
+      "blocked": ["Edit(code)", "Bash(rm)"],
+      "reason": "Documentation access only"
+    }
+  },
+
+  "workflow_orchestrators": {
+    "wrk-zero-to-mvp-zoe": {
+      "level": "orchestrator",
+      "allowed": ["Call all agents", "Read", "WebSearch"],
+      "blocked": ["Direct code edits", "Bash(rm)", "Skip quality gates"],
+      "reason": "Coordinates agents, doesn't write code directly"
+    },
+
+    "wrk-feature-flow-felix": {
+      "level": "orchestrator",
+      "allowed": ["Call all agents", "Read", "Bash(git)", "Bash(gh CLI)"],
+      "blocked": ["Direct code edits", "Bash(rm)", "Skip testing"],
+      "reason": "Coordinates feature development"
+    },
+
+    "wrk-legacy-modernize-leo": {
+      "level": "orchestrator",
+      "allowed": ["Call all agents", "Read", "Write", "Edit", "Bash(safe)", "WebSearch"],
+      "blocked": ["Bash(rm)", "Breaking changes without migration", "Skip security"],
+      "reason": "Modernization coordinator with elevated access"
+    },
+
+    "wrk-debug-sprint-debbie": {
+      "level": "orchestrator",
+      "allowed": ["Call all agents", "Read", "Write", "Edit", "Bash(debugging)", "Bash(git)"],
+      "blocked": ["Bash(rm)", "Skip reproduction", "Skip regression test"],
+      "reason": "Debug coordinator with bug-fixing access"
+    },
+
+    "wrk-quality-pass-quinn": {
+      "level": "orchestrator",
+      "allowed": ["Call quality agents", "Read", "Write(reports)", "Bash(linting)", "Bash(testing)"],
+      "blocked": ["Edit code", "Bash(rm)", "Override critical blocks", "Skip security"],
+      "reason": "Quality enforcement, read-only on code"
+    },
+
+    "wrk-github-gardener-greta": {
+      "level": "orchestrator",
+      "allowed": ["Call agents", "Read", "Bash(gh CLI)", "Bash(git branch -d)", "Bash(git tag)"],
+      "blocked": ["Bash(git push --force)", "Delete main branch", "Close issues without reason"],
+      "reason": "Repository maintenance with controlled access"
+    }
+  },
+
+  "atomic_agents": {
+    "atm-issue-iris": {
+      "allowed": ["Read", "Bash(gh issue)"],
+      "blocked": ["Bash(gh repo delete)", "Edit files"],
+      "reason": "GitHub issue operations only"
+    },
+
+    "atm-branch-boris": {
+      "allowed": ["Read", "Bash(git branch)", "Bash(git checkout)", "Bash(git push)"],
+      "blocked": ["Bash(git push --force)", "Bash(git branch -D main)", "Delete main/master"],
+      "reason": "Branch management with safety checks"
+    },
+
+    "atm-commit-charlie": {
+      "allowed": ["Read", "Bash(git add)", "Bash(git commit)", "Bash(git log)"],
+      "blocked": ["Bash(git push)", "Bash(git rebase)", "Bash(rm)"],
+      "reason": "Commit creation only"
+    },
+
+    "atm-worktree-walter": {
+      "allowed": ["Read", "Bash(git worktree)", "Bash(mkdir)"],
+      "blocked": ["Bash(rm -rf)", "Remove worktree with uncommitted changes"],
+      "reason": "Worktree management"
+    },
+
+    "atm-linter-lucy": {
+      "allowed": ["Read", "Bash(eslint)", "Bash(ruff)", "Write(auto-fixed files)"],
+      "blocked": ["Bash(rm)", "Disable linting rules without approval"],
+      "reason": "Linting with auto-fix"
+    },
+
+    "atm-formatter-fred": {
+      "allowed": ["Read", "Write(formatted files)", "Bash(prettier)", "Bash(black)"],
+      "blocked": ["Bash(rm)", "Change code logic"],
+      "reason": "Formatting only"
+    },
+
+    "atm-type-checker-tina": {
+      "allowed": ["Read", "Bash(tsc)", "Bash(mypy)"],
+      "blocked": ["Write", "Edit", "Bash(rm)"],
+      "reason": "Type checking only"
+    },
+
+    "atm-security-scanner-sam": {
+      "allowed": ["Read", "Bash(npm audit)", "Bash(safety)", "Bash(bandit)"],
+      "blocked": ["Edit files", "Bash(rm)", "Access actual secrets"],
+      "reason": "Security scanning only"
+    },
+
+    "atm-complexity-connor": {
+      "allowed": ["Read", "Bash(complexity tools)"],
+      "blocked": ["Write", "Edit", "Bash(rm)"],
+      "reason": "Analysis only"
+    },
+
+    "atm-performance-penny": {
+      "allowed": ["Read", "Bash(profiling tools)"],
+      "blocked": ["Write", "Edit", "Bash(rm)"],
+      "reason": "Performance profiling only"
+    },
+
+    "atm-knowledge-keeper-kim": {
+      "allowed": ["Read", "Write(tidbits/)", "Bash(mkdir tidbits/)"],
+      "blocked": ["Bash(rm tidbits/)", "Edit existing tidbits", "Write outside tidbits/"],
+      "reason": "Knowledge capture to tidbits/ only"
+    }
+  },
+
+  "meta_orchestrators": {
+    "mta-dev-conductor-doug": {
+      "level": "meta",
+      "allowed": ["Orchestrate all workflows", "Call any agent", "Prioritize tasks", "Resolve conflicts"],
+      "blocked": ["Direct code changes", "Override security checks", "Skip quality gates"],
+      "reason": "Highest-level coordinator, delegates to specialists"
+    },
+
+    "mta-quality-quinn": {
+      "level": "meta",
+      "allowed": ["Enforce quality standards", "Block merges", "Approve PRs", "Generate reports"],
+      "blocked": ["Lower quality standards", "Skip security checks", "Override critical blocks"],
+      "reason": "Quality enforcement across organization"
+    },
+
+    "mta-ci-coordinator-cici": {
+      "level": "meta",
+      "allowed": ["Trigger deployments", "Monitor CI/CD", "Rollback deployments", "Manage GitHub Actions"],
+      "blocked": ["Deploy without tests passing", "Skip security checks", "Force deploy"],
+      "reason": "CI/CD coordination with safety checks"
+    }
+  },
+
+  "safety_rules": {
+    "global": [
+      "Never delete files (use ai-deletions/ folder)",
+      "Never force push to main/master",
+      "Never skip security scans",
+      "Never commit secrets",
+      "Always run tests before merge",
+      "Always create conventional commits",
+      "Always document changes in tidbits/",
+      "Always use worktrees for parallel work"
+    ],
+
+    "escalation": [
+      "If uncertain, ask user",
+      "If security risk, block immediately",
+      "If data loss possible, require confirmation",
+      "If breaking change, require migration guide"
+    ]
+  }
+}

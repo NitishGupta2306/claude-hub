@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Context files (Claude-specific)
+context-claude-*/
+
+# User-specific scripts
+scripts/user_*.sh
+
+# Private configs
+config/private/
